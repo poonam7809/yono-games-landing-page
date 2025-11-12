@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yono Games — Clone (Demo)</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* --- Custom styles to mimic the original site layout --- */
+        :root {
+            --brand: #ff4d4f;
+            --accent: #0d6efd
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        .hero {
+            background: #009174;
+            color: #fff;
+            padding: 0px 0
+        }
+
+        .hero .badge-app {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 12px;
+            border-radius: 999px
+        }
+
+        .game-card {
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(13, 19, 30, 0.06);
+        }
+
+        .games-grid img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain
+        }
+
+        .features .icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fff, #f3f6ff);
+            display: grid;
+            place-items: center
+        }
+
+        .download-card {
+            background: linear-gradient(90deg, rgba(255, 77, 79, 0.12), rgba(13, 110, 253, 0.06));
+            border-radius: 14px;
+            padding: 22px
+        }
+
+
+        .rating {
+            color: #ffcc00
+        }
+
+        @media (max-width:768px) {
+            .hero {
+                padding: 40px 0
+            }
+        }
+
+
+
+        .section-title {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 30px;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .check-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .check-list li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .check-list li::before {
+            content: "✔";
+            color: #00b84a;
+            margin-right: 8px;
+        }
+
+
+        /* Top Games Section */
+        .top-games {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .top-games h2 {
+            font-weight: 700;
+            color: #0b1131;
+            margin-bottom: 25px;
+        }
+
+        .btn-green {
+            background-color: #1cb14e;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 10px 28px;
+            border: none;
+        }
+
+        .btn-green:hover {
+            background-color: #159b43;
+            color: #fff;
+        }
+
+        /* Best Gaming Experience */
+        .gaming-experience {
+            padding: 40px 20px 80px;
+        }
+
+        .gaming-experience h3 {
+            font-weight: 700;
+            color: #0b1131;
+            margin-bottom: 25px;
+        }
+
+        .gaming-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .gaming-list li {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #0b1131;
+        }
+
+        .gaming-list li::before {
+            content: "✔️";
+            color: #1cb14e;
+            margin-right: 8px;
+        }
+
+        .phone-img {
+            width: 400px;
+            border-radius: 15px;
+        }
+
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #0b1131;
+        }
+
+        /* Earn Section */
+        .earn-section {
+            padding: 80px 20px 40px;
+        }
+
+        .earn-card {
+            border-radius: 12px;
+            padding: 30px;
+            border: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .earn-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .earn-card img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+
+        .btn-know {
+            background-color: #1cb14e;
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 25px;
+            margin-top: 10px;
+        }
+
+        .btn-know:hover {
+            background-color: #169243;
+        }
+
+        /* Trusted Section */
+        .trusted-section {
+            padding: 60px 20px 100px;
+            background-color: #fff;
+        }
+
+        .trusted-section .heart {
+            color: #ff4d6d;
+        }
+
+        .rating-card,
+        .review-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .rating-card .rating-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0b1131;
+        }
+
+        .stars {
+            color: #1cb14e;
+        }
+
+        .progress {
+            height: 8px;
+            margin-bottom: 6px;
+        }
+
+        .review-card .user-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-card .rating-badge {
+            background-color: #1cb14e;
+            color: #fff;
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .review-card p {
+            font-size: 15px;
+            color: #333;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .nav-arrows button {
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            line-height: 0;
+        }
+
+        .nav-arrows button:hover {
+            background: #f0f0f0;
+        }
+
+        .download-section {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .download-section h2 {
+            font-weight: 700;
+            color: #0b1131;
+        }
+
+        .game-icons-box {
+            border: 1px solid #eee;
+            border-radius: 50px;
+            padding: 20px 30px;
+            display: inline-block;
+            margin: 30px 0;
+        }
+
+        .game-icon {
+            text-align: center;
+            margin: 0 25px;
+        }
+
+        .game-icon img {
+            width: 40px;
+            margin-bottom: 8px;
+        }
+
+        .btn-download {
+            background: linear-gradient(90deg, #00b36b, #00c853);
+            color: #fff;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 12px 50px;
+            border: none;
+            border-radius: 8px;
+            transition: 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background: linear-gradient(90deg, #00a162, #00b946);
+        }
+
+        .bonus-text {
+            font-size: 18px;
+            color: #0b1131;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .bonus-text span {
+            color: #ff4d00;
+            font-size: 18px;
+            text-align: center;
+            margin-right: 5px;
+        }
+
+
+        .games-section {
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .games-section h2 {
+            font-weight: 700;
+            color: #0b1131;
+            margin-bottom: 15px;
+        }
+
+        .games-section p.lead {
+            color: #555;
+            max-width: 750px;
+            margin: 0 auto 50px;
+        }
+
+        .game-card {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+            padding: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .game-card h5 {
+            font-weight: 600;
+            color: #0b1131;
+        }
+
+        .game-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .read-more {
+            color: #007bff;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0b1131;
+            color: #fff;
+            padding: 50px 0 30px;
+            text-align: left;
+        }
+
+        .footer .logo {
+            font-weight: 700;
+            color: #00c853;
+            font-size: 20px;
+        }
+
+        .footer-icons span {
+            display: inline-block;
+            margin: 8px 15px;
+            font-size: 14px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 15px;
+            border-radius: 20px;
+        }
+
+        .footer p {
+            color: #ddd;
+            font-size: 22px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .game-icons-box {
+                border-radius: 30px;
+                padding: 20px;
+            }
+
+            .game-icon {
+                margin: 10px 15px;
+            }
+        }
+
+        /* Footer bar */
+        .footer-bar {
+            background-color: #006b4b;
+            color: #fff;
+            padding: 15px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .footer-bar .btn-download {
+            background-color: #00a651;
+            color: #fff;
+            border: none;
+            font-weight: 500;
+            padding: 10px 25px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .footer-bar .btn-download:hover {
+            background-color: #009245;
+        }
+
+        .footer-bar .footer-links {
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+        }
+
+        @media (max-width: 767px) {
+            .footer-bar .footer-links {
+                justify-content: center;
+                margin-top: 10px;
+            }
+        }
+
+
+        .h {
+            max-width: 100%;
+            background: #009174;
+            height: 550px;
+        }
+
+        .section-container {
+            background: #009174;
+            color: #fff;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        /* Headline */
+        .headline {
+            font-weight: 700;
+            font-size: 2.7rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .subheadline {
+            font-weight: 400;
+            font-size: 1.15rem;
+            color: #c6d3ce;
+            margin-bottom: 2rem;
+        }
+
+        /* Download Button */
+        .btn-download {
+            background: linear-gradient(90deg, #2bab5c, #0d643d);
+            font-weight: 600;
+            box-shadow: none;
+            border: none;
+            padding: 0.6rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 8px;
+        }
+
+        .btn-download:hover,
+        .btn-download:focus {
+            background: linear-gradient(90deg, #26a356, #095334);
+            color: white;
+            box-shadow: 0 0 8px #0d643daa;
+        }
+
+        /* Bonus Text */
+        .bonus-text {
+            margin-top: 0.8rem;
+            font-weight: 600;
+            color: orange;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        /* Rating and download info row */
+        .info-row {
+            margin-top: 4rem;
+            color: #b6d9bfcc;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: white;
+        }
+
+
+
+        .divider {
+            height: 24px;
+            border-left: 1px solid #b6d9bf66;
+        }
+
+        /* Right side - Phone and floating icons */
+        .right-content {
+            position: relative;
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .phone-img {
+            width: 100%;
+            filter: drop-shadow(0 8px 6px #076443bb);
+        }
+
+        .Withdraw {
+            display: flex;
+            margin: auto;
+            align-items: center;
+            justify-content: space-around;
+            border-bottom: 0.5px solid rgb(202, 202, 202);
+            width: 1000px;
+
+        }
+
+        /* Footer styles */
+
+        .f {
+            background-color: #00845f;
+            position: sticky;
+            bottom: 0;
+            left: 0;
+        }
+
+        footer {
+            max-width: 100%;
+            background-color: #00845f;
+            /* green background */
+            padding: 1rem 2rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: relative;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: sticky;
+            bottom: 0;
+            height: 90px;
+            padding: 0%;
+        }
+
+
+
+        /* Download button styling */
+        .btn-download-footer {
+            background-color: #137e3f;
+            border: none;
+            padding: 0.55rem 1.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: white;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-download-footer:hover,
+        .btn-download-footer:focus {
+            background-color: #0f6732;
+            color: white;
+            outline: none;
+            box-shadow: 0 0 8px #0f673233;
+        }
+
+        /* Links on right side */
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: #b2e8c0;
+            text-decoration: underline;
+        }
+
+        /* Scroll to top button */
+        .scroll-top-btn {
+            background-color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgb(0 0 0 / 0.15);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5b3a86;
+            font-size: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+
+        }
+
+        .scroll-top-btn:hover,
+        .scroll-top-btn:focus {
+            background-color: #f2f0fa;
+            outline: none;
+            color: #3c2269;
+            box-shadow: 0 6px 12px rgb(0 0 0 / 0.25);
+        }
+
+
+
+        .game-section {
+            padding: 3rem 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #2c2c2c;
+            font-family: Arial, sans-serif;
+        }
+
+        .game-section h2 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #3c3c3c;
+        }
+
+        .game-section p.lead {
+            font-size: 1.05rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #555555;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .game-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.7rem;
+        }
+
+        .game-item img {
+            width: 72px;
+            height: 72px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .game-text {
+            flex-grow: 1;
+        }
+
+        .game-text h5 {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+            color: #1a1a1a;
+        }
+
+        .game-text p {
+            margin-bottom: 0.3rem;
+            color: #444444;
+            line-height: 1.3;
+            font-size: 0.9rem;
+        }
+
+        .game-text a {
+            font-size: 0.9rem;
+            color: #5a0080;
+            /* purple color */
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .game-text a:hover,
+        .game-text a:focus {
+            text-decoration: underline;
+            color: #7a009e;
+        }
+
+
+
+        /* Earn more section */
+        .earn-section h2 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #152238;
+        }
+
+        .earn-card {
+            border-radius: 0.5rem;
+            padding: 2rem 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .earn-card:hover {
+            box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
+        }
+
+        .earn-icon {
+            width: 72px;
+            height: 72px;
+            flex-shrink: 0;
+        }
+
+        .earn-text h5 {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: #152238;
+        }
+
+        .earn-text p {
+            margin-bottom: 1rem;
+            color: #475467;
+            font-size: 0.95rem;
+        }
+
+        .btn-know-more {
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.45rem 1.5rem;
+            border-radius: 0.35rem;
+            box-shadow: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-know-more-green {
+            background-color: #0c8163;
+            color: white;
+            border: none;
+        }
+
+        .btn-know-more-green:hover,
+        .btn-know-more-green:focus {
+            background-color: #096055;
+            color: white;
+            box-shadow: 0 6px 12px rgb(12 129 99 / 0.4);
+        }
+
+        .btn-know-more-yellow {
+            background-color: #f8c52d;
+            color: #4b4a4a;
+            border: none;
+        }
+
+        .btn-know-more-yellow:hover,
+        .btn-know-more-yellow:focus {
+            background-color: #d6a624;
+            color: #3a3a3a;
+            box-shadow: 0 6px 12px rgb(248 197 45 / 0.5);
+        }
+
+        /* Background colors for cards */
+        .bg-purple-light {
+            background: #f5e8ff;
+        }
+
+        .bg-yellow-light {
+            background: #fff9db;
+        }
+
+        /* Trusted section */
+        .trusted-section {
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .trusted-section h3 {
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: #152238;
+            margin-bottom: 0.25rem;
+        }
+
+        .trusted-subtitle {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #687684;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .trusted-subtitle .heart {
+            color: #ff4062;
+            font-weight: 700;
+            font-size: 1.15rem;
+            line-height: 1;
+            user-select: none;
+        }
+
+        /* Ratings & Testimonials container */
+        .ratings-testimonial {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Ratings box */
+        .ratings-box {
+            background: white;
+            padding: 1.8rem 2rem;
+            border-radius: 0.6rem;
+            box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+            width: 320px;
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .ratings-box h6 {
+            font-weight: 600;
+            color: #152238;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .ratings-score {
+            font-weight: 700;
+            font-size: 3.2rem;
+            color: #0d8f55;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .rating-stars {
+            color: #35b953;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            user-select: none;
+        }
+
+        .rating-count {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #748695;
+        }
+
+        .rating-bars {
+            margin-top: 1.5rem;
+            text-align: left;
+            user-select: none;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            color: #374151;
+        }
+
+        .rating-bar-row span.count {
+            width: 12px;
+            text-align: center;
+            user-select: none;
+            font-weight: 600;
+        }
+
+        .bar-outer {
+            flex-grow: 1;
+            height: 8px;
+            background-color: #e9f0ea;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.1);
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        .bar-fill.level-5 {
+            background-color: #52af80;
+        }
+
+        .bar-fill.level-4 {
+            background-color: #9acb6e;
+        }
+
+        .bar-fill.level-3 {
+            background-color: #ffc94d;
+        }
+
+        .bar-fill.level-2 {
+            background-color: #fbb858;
+        }
+
+        .bar-fill.level-1 {
+            background-color: #ed7d48;
+        }
+
+        /* Testimonial box */
+        .testimonial-box {
+            background: white;
+            border-radius: 0.6rem;
+            box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+            flex-grow: 1;
+            min-width: 320px;
+            max-width: 520px;
+            padding: 1.8rem 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .testimonial-image {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
+            flex-shrink: 0;
+        }
+
+        .testimonial-meta {
+            flex-grow: 1;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #152238;
+            margin: 0;
+        }
+
+        .testimonial-won {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 0.15rem;
+            color: #e7243e;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        .testimonial-rating {
+            background-color: #2d9e46;
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.3rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            margin-left: auto;
+            height: max-content;
+        }
+
+        .testimonial-rating svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        /* Testimonial text */
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #475467;
+        }
+
+        /* Carousel arrow buttons */
+        .testimonial-arrows {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            user-select: none;
+        }
+
+        .arrow-button {
+            width: 32px;
+            height: 32px;
+            border: 1.5px solid #d0d5dd;
+            border-radius: 0.4rem;
+            background: white;
+            color: #152238;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+
+        .arrow-button:hover,
+        .arrow-button:focus {
+            background-color: #1e293b;
+            border-color: #1e293b;
+            color: white;
+            outline: none;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 767.98px) {
+            .ratings-testimonial {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .ratings-box,
+            .testimonial-box {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        .uper-power{
+            background-color: #152238;
+        }
+
+        .power {
+            background-color: #152238;
+        }
+
+        .power span {
+            color: #00c853;
+            font-weight: 600;
+            font-size: 22px;
+        }
+        .badge-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .badge {
+            border: 1px solid #6C5DD3;
+            border-radius: 10px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 180px;
+        }
+
+        .badge-icon {
+            width: 24px;
+            height: 24px;
+            background: white;
+            /* Placeholder for icon background */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #1C0F36;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .badge-text {
+
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .badge-title {
+            font-weight: 700;
+        }
+
+        .badge-subtitle {
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="h">
+        <section class="container section-container d-flex flex-column flex-md-row align-items-center">
+            <!-- Left Content -->
+            <div class="text-white col-md-6 pe-md-5">
+                <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\logo (1).png" alt=""
+                    width="100px">
+
+
+                <!-- Headline -->
+                <h1 class="headline">
+                    Play 25+ Games<br />
+                    Win Upto ₹5 Crores Daily
+                </h1>
+                <!-- Subheadline -->
+                <p class="subheadline">Play on India's Best Gaming App.</p>
+                <!-- Download Button -->
+                <a href="c:\Users\pc\Documents\yonogames_GK19YRVKHP9.apk">
+                    <button type="button" class="btn btn-download mb-2">Download Android App</button>
+                </a>
+
+                <a href="https://t.me/+n_QhTfIaQKA1NWU1">
+                    <button type="button" class="btn btn-download mb-2 ms-2">Download Telegram App</button>
+                </a>
+
+                <!-- Bonus Text -->
+                <div class="bonus-text">
+                    <span>🔥</span> Get 5% Bonus on every Add Cash up to ₹100,000
+                </div>
+
+
+                <!-- Info Row -->
+                <div class="info-row">
+                    <div class="info-item align-items-center gap-2">
+                        <img src="https://www.yonogames.com/img/148.png" alt="" width="50">
+                        <div>
+                            <div><strong>Yono Games</strong></div>
+                            <div style="font-size: 0.8rem; opacity: 0.8;">
+                                4.9 Rating &nbsp;&nbsp; Rating 25M+ Downloads
+                            </div>
+                        </div>
+                    </div>
+                    <div class="divider d-none d-sm-block"></div>
+
+
+                    <div class="info-item align-items-center gap-2">
+
+                        <div>Available on Android</div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- Right Content -->
+            <div class="right-content col-md-6 mt-5 mt-md-0 position-relative">
+                <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\gamezy-banner-home.png"
+                    alt="phone" class="img-fluid">
+            </div>
+        </section>
+    </div>
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="Withdraw">
+                <div>
+                    <h4>Withdraw winnings <br> directly to your.</h4>
+                </div>
+                <div>
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\imps-logo.png" alt
+                        class="me-5">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\upi.png" alt
+                        class="ms-5" width="100">
+                </div>
+            </div>
+
+            <h2 class="section-title mt-5">Truly Best India Game Platform</h2>
+            <div class="row g-5 space-lg-4 space-md-3 space-2 justify-content-center features">
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card text-center">
+                        <h5>
+                            World Class Security
+                            <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\security-lcon.png"
+                                alt class="ms-5">
+                        </h5>
+                        <ul class="check-list text-start mt-3">
+                            <li>Zero Fraud Guarantee</li>
+                            <li>100% safe and secure transactions</li>
+                            <li>Complete data and identity privacy</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card text-center">
+                        <div class="d-flex">
+                            <div>
+                                <h5>Best in Category Offers & Rewards</h5>
+                            </div>
+                            <div>
+                                <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\rewards-icon.png"
+                                    alt class="ms-5">
+                            </div>
+                        </div>
+
+                        <ul class="check-list text-start mt-3">
+                            <li>Welcome reward up to ₹500 Bonus</li>
+                            <li>Earn up to ₹50,000 per friend via
+                                Referrals</li>
+                            <li>Unlimited Earnings via Missions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 row g-5 space-lg-4 space-md-3 space-2 justify-content-center features">
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card text-center">
+                        <div class="d-flex align-items-center justify-content-space-between gap-5">
+                            <div>
+                                <h5>Most Innovative Gaming Platform</h5>
+                            </div>
+                            <div>
+                                <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\gaming-platform-icon.png"
+                                    alt class>
+                            </div>
+                        </div>
+                        <ul class="check-list text-start mt-3">
+                            <li>Play Slots, Parchisi Star and other skilled
+                                games in one APP [Industry 1st]</li>
+                            <li>Instant Withdrawals of Winnings in 24X7</li>
+                            <li>24X7 Customer Support</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card text-center">
+                        <div class="d-flex align-items-center justify-content-space-between gap-5">
+                            <div>
+                                <h5>Never Stop Playing</h5>
+                            </div>
+                            <div>
+                                <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\playing-icon.png"
+                                    alt class="ms-5">
+                            </div>
+                        </div>
+
+                        <ul class="check-list text-start mt-3">
+                            <li>Play more than 25+ Games</li>
+                            <li>Free Cash Tournaments and Leaderboard worth
+                                more than 1 Cr/ month</li>
+                            <li>Real Cash Games, 100% Bonus Games, Gadget
+                                Leagues & Many More!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Games Section -->
+    <section class="top-games">
+        <div class="container">
+            <h2>Top Games on Yono Games</h2>
+            <button class="btn-green">Start Playing</button>
+        </div>
+    </section>
+
+    <!-- Best Gaming Experience -->
+    <section class="gaming-experience">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-center">
+                <div class="col-lg-4">
+                    <h3>Best Gaming Experience</h3>
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="gaming-list">
+                                <li>Welcome Bonus</li>
+                                <li>VIP Club</li>
+                                <li>Leaderboard</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="gaming-list">
+                                <li>Salon Club</li>
+                                <li>Social Talking Center</li>
+                                <li>25+ Games</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button class="btn-green mt-3">Start Playing</button>
+                </div>
+                <div class="col-md-6 text-center mt-4 mt-md-0">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\gaming-experience-mobile2 (1).png"
+                        class="phone-img" alt="Yono Game Screenshot">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earn More Section -->
+    <section class="container">
+        <!-- Earn More Section -->
+        <div class="earn-section mb-5">
+            <h2>Earn more with Yono Games</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-sm-6 col-lg-4">
+                    <div class="earn-card bg-purple-light">
+                        <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\earn-refer.png"
+                            alt="Refer and Earn" class="earn-icon" loading="lazy" />
+                        <div class="earn-text">
+                            <h5>Refer and Earn</h5>
+                            <p>Earn upto ₹50,000 everytime you refer friend</p>
+                            <button class="btn btn-know-more btn-know-more-green" type="button">Know More</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <div class="earn-card bg-yellow-light">
+                        <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\infulancer.png"
+                            alt="Are you an Influencer?" class="earn-icon" loading="lazy" />
+                        <div class="earn-text">
+                            <h5>Are you an Influencer?</h5>
+                            <p>Earn Lakhs of rupees everytime your followers play a game</p>
+                            <button class="btn btn-know-more btn-know-more-yellow" type="button">Know More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trusted Section -->
+        <div class="trusted-section">
+            <h3>Trusted by 1 Crore players</h3>
+            <div class="trusted-subtitle">
+                Made with <span class="heart">❤️</span> in India, for India!
+            </div>
+        </div>
+
+        <!-- Ratings and Testimonial -->
+        <div class="ratings-testimonial">
+            <!-- Ratings Box -->
+            <div class="ratings-box" role="region" aria-labelledby="ratings-heading">
+                <h6 id="ratings-heading">Ratings</h6>
+                <div class="ratings-score" aria-label="Average rating 4.6 out of 5">4.6</div>
+                <div class="rating-stars" aria-hidden="true">
+                    ★★★★★
+                </div>
+                <div class="rating-count">out of 12,878</div>
+                <div class="rating-bars" aria-label="Rating distribution">
+                    <div class="rating-bar-row" aria-label="5 stars">
+                        <span class="count">5</span>
+                        <div class="bar-outer" role="presentation">
+                            <div class="bar-fill level-5" style="width: 63%;" role="img" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar-row" aria-label="4 stars">
+                        <span class="count">4</span>
+                        <div class="bar-outer" role="presentation">
+                            <div class="bar-fill level-4" style="width: 24%;" role="img" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar-row" aria-label="3 stars">
+                        <span class="count">3</span>
+                        <div class="bar-outer" role="presentation">
+                            <div class="bar-fill level-3" style="width: 11%;" role="img" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar-row" aria-label="2 stars">
+                        <span class="count">2</span>
+                        <div class="bar-outer" role="presentation">
+                            <div class="bar-fill level-2" style="width: 6%;" role="img" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="rating-bar-row" aria-label="1 star">
+                        <span class="count">1</span>
+                        <div class="bar-outer" role="presentation">
+                            <div class="bar-fill level-1" style="width: 3%;" role="img" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial Box -->
+            <article class="testimonial-box" aria-label="User testimonial">
+                <header class="testimonial-header">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\kiran.png"
+                        alt="Yono Gamer" class="testimonial-image" />
+                    <div class="testimonial-meta">
+                        <p class="testimonial-name">Yono Gamer</p>
+                        <p class="testimonial-won" aria-label="User won 2 crore rupees">
+                            Won ₹2 Crore+
+                        </p>
+                    </div>
+                    <div class="testimonial-rating" aria-label="User rating 4.5 stars">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                            style="display:inline-block; vertical-align: middle;">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        4.5
+                    </div>
+                </header>
+                <p class="testimonial-text">
+                    Yono Games is the best online earning app. I am a big Rummy Fan and I love playing Real Cash Rummy
+                    on Yono Games.I also play Ludo and other skilled games on Yono Games and earn cash amount online
+                    daily.
+                </p>
+                <nav class="testimonial-arrows" aria-label="Testimonial navigation">
+                    <button class="arrow-button" aria-label="Previous testimonial" type="button">&#10094;</button>
+                    <button class="arrow-button" aria-label="Next testimonial" type="button">&#10095;</button>
+                </nav>
+            </article>
+        </div>
+    </section>
+
+
+
+    <!-- Download Play Win Earn Section -->
+    <section class="download-section">
+        <p class="text-muted mb-1">Download the</p>
+        <h2>Play. Win. Earn</h2>
+
+        <div class="game-icons-box">
+            <div class="d-flex flex-wrap justify-content-center align-items-center">
+                <div class="game-icon me-5">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\fantasy.png"
+                        alt="Baccarat">
+                    <p class="mb-0">Baccarat</p>
+                </div>
+                <div class="game-icon  me-5">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\rummy-card.png"
+                        alt="Rummy">
+                    <p class="mb-0">Rummy</p>
+                </div>
+                <div class="game-icon  me-5">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\game.png"
+                        alt="Casual Games">
+                    <p class="mb-0">Casual Games</p>
+                </div>
+                <div class="game-icon   me-5">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\many-more.png"
+                        alt="More">
+                    <p class="mb-0">and more</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-muted mb-3">Tap to download the APP</p>
+        <a href="c:\Users\pc\Documents\yonogames_GK19YRVKHP9.apk">
+            <button class="btn-download">Wait For Apk...</button>
+        </a>
+        <p class="mt-3 text-center">
+            🔥Get 5% Bonus on every Add
+            Cash up to ₹100,000</p>
+    </section>
+
+
+    <!-- Yono Games App Section -->
+    <section class="game-section">
+        <h2>Yono Games APP</h2>
+        <p class="lead">
+            Yono Games App is a skill-based platform where you make money while you play. This app takes your passion
+            for the cards games one step ahead and engages you in an enthralling real cash games experience on your
+            mobile screen.
+        </p>
+
+        <div class="row  mt-4">
+            <!-- Game Cards -->
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_Rummy.png"
+                        alt="Rummy">
+                    <div>
+                        <h5>Rummy</h5>
+                        <p>Bringing the traditional Indian <br> household card game ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_Ludo.png"
+                        alt="Ludo">
+                    <div>
+                        <h5>Ludo</h5>
+                        <p>The traditional board game is now available to play online ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_dezhou.png"
+                        alt="Poker">
+                    <div>
+                        <h5>Poker</h5>
+                        <p>Poker games are one of the most popular card games ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_Crash.png"
+                        alt="Crash">
+                    <div>
+                        <h5>Crash</h5>
+                        <p>Crash is an easy win game, what you need to do is ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_ander-banar.png"
+                        alt="Andar Bahar">
+                    <div>
+                        <h5>Andar Bahar</h5>
+                        <p>An Indian gambling game that is said to be ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_wingo-lottery.png"
+                        alt="Wingo Lottery">
+                    <div>
+                        <h5>Wingo Lottery</h5>
+                        <p>Famous lottery games where players can win daily ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_7-Up-down.png"
+                        alt="7 Up Down">
+                    <div>
+                        <h5>7 Up Down</h5>
+                        <p>Dice game that’s popular in Europe and the US ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_longhu.png"
+                        alt="Dragon Tiger">
+                    <div>
+                        <h5>Dragon Tiger</h5>
+                        <p>A fast-action game played with cards ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_Jhandi-Munda.png"
+                        alt="Roulette">
+                    <div>
+                        <h5>Jhandi Munda</h5>
+                        <p>Jhandi Munda is an Indian board game that’s played with ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-6">
+                <div class="game-card">
+                    <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\icon_Roulette.png"
+                        alt="Roulette">
+                    <div>
+                        <h5>Roulette</h5>
+                        <p>Among the most recognizable casino games ...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <section class="uper-power">
+        <div class="container power">
+            <div>
+                <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\logo (1).png" alt=""
+                    width="100">
+                <span class="text-white-100"
+                >Power Play</span>
+            </div>
+
+            <div>
+                <div class="badge-container">
+                    <div class="badge">
+                        <div class="">
+                            <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\crown.png" alt="">
+                        </div>
+                        <div class="badge-text">
+                            <div class="badge-title">100% Secure</div>
+                            <div class="badge-subtitle">Fair Play Policy</div>
+                        </div>
+                    </div>
+
+                    <div class="badge">
+                        <div class="">
+                            <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\iso-company.png" alt="">
+                        </div>
+                        <div class="badge-text">
+                            <div class="badge-title">ISO Certified</div>
+                            <div class="badge-subtitle">Company</div>
+                        </div>
+                    </div>
+
+                    <div class="badge">
+                        <div class="">
+                            <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\instant-flash.png" alt="">
+                        </div>
+                        <div class="badge-text">
+                            <div class="badge-title">Instant</div>
+                            <div class="badge-subtitle">Withdrawal</div>
+                        </div>
+                    </div>
+
+                    <div class="badge">
+                        <div class="">
+                            <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\crore-users.png" alt="">
+                        </div>
+                        <div class="badge-text">
+                            <div class="badge-title">1 Crore +</div>
+                            <div class="badge-subtitle">Trusted Users</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div>
+                <p class="text-white mt-5 mb-5 pb-5">Launched in 2017, Yono Games is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, Yono Games has made its way to the hearts of millions of table games lovers around India. Play exciting cash games, big tournaments, and show your skills on the Yono Games app now.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <div class=" f">
+        <footer class="container d-flex align-items-center justify-content-between">
+            <!-- Logo -->
+            <div class="footer-logo">
+                <img src="C:\Users\pc\Desktop\WEB_KARAN_SIR_FRONTEND\Yono Games website\imgs\logo (1).png" alt=""
+                    width="90px">
+
+            </div>
+            <!-- Download Button -->
+            <a href="c:\Users\pc\Documents\yonogames_GK19YRVKHP9.apk">
+                <button type="button" class="btn-download-footer">Download Android App</button>
+            </a>
+            <!-- Links -->
+            <div class="footer-links">
+                <a href="https://sg.sobot.io/chat/pc/v6/index.html?sysnum=42df5fb65ab9465db8816f839f15b01e&channelid=10"
+                    tabindex="0">Customer Service</a>
+                <a href="mailto:support@yonogames.com" tabindex="0">Email</a>
+            </div>
+            <!-- Scroll to Top Button -->
+            <button aria-label="Scroll to top" class="scroll-top-btn"
+                onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                &#8679;
+            </button>
+        </footer>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fake download progress for demo
+        const dlBtn = document.getElementById('downloadBtn');
+        const dlBar = document.getElementById('dlProgress');
+        const dlPct = document.getElementById('dlPercent');
+        let progress = 0;
+        dlBtn.addEventListener('click', () => {
+            if (progress > 0 && progress < 100) return; // already running
+            progress = 0; dlBar.style.width = '0%'; dlPct.innerText = '0%';
+            const t = setInterval(() => {
+                progress += Math.floor(Math.random() * 10) + 5;
+                if (progress >= 100) { progress = 100; clearInterval(t); }
+                dlBar.style.width = progress + '%'; dlPct.innerText = progress + '%';
+            }, 400);
+        });
+    </script>
+</body>
+
+</html>
